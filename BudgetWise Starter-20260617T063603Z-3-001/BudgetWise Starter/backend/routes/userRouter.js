@@ -1,16 +1,16 @@
 const express = require('express');
-const usersController =require('../controllers/userstrl');
+const usersController =require('../controllers/usersCtrl');
 const isAuth =require('../middleware/isAuth');
 
 const userRouter = express.Router();
 
-userRouter.post('/register, usersController'.register);
-userRouter.post('/login, usersController'.login);
+userRouter.post('/register', usersController.register);
+userRouter.post('/login', usersController.login);
 
 
 userRouter.get('/profile',isAuth, usersController.profile);
 
-userRouter.put('/change-password',isAuth,usersController.chageusers);
-userRouter.put('/change-profile',isAuth,usersController.updateuserprofile);
+userRouter.put('/change-password',isAuth,usersController.changeUserPassword);
+userRouter.put('/change-profile',isAuth,usersController.updateUserProfile);
 
 module.exports = userRouter;

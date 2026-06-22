@@ -1,14 +1,30 @@
 const express = require('express');
-const errorHandler = require('./middleware/errorhandler');
+const mongoose = require("mongoose");
+const cors = require('cors');
+const errorHandler = require('./middleware/errorHandler');
 const userRouter = require('./routes/userRouter');
-const transactionRouter = require('./router/transactionRouter');
+const transactionRouter = require('./routes/transactionRouter');
+
 
 const app = express();
-app.use("/api/v1/user", userRouter);
+
+const dns = require("node:dns");
+dns.setServers(["1.1.1.1", "8.8.8.8"]);
+
+mongoose.connect("mongodb+srv://neeraj:neeraj@budgetwise.1cphs27.mongodb.net/?appName=BUDGETwise/budgetwiseuser")
+.then(() => console.log("DB connected"))
+.catch((e) => console.log(e));
+
+app.use(cors({origin:["http://localhost:5173"]}));
+app.use(express.json());
+
+app.use("/api/v1/users", userRouter);
 app.use("/api/v1/transactions", transactionRouter);
 
 app.use(errorHandler);
 
-app.listen(3000,()=> {console.log('server running on http://localhost:3000');
+const port = 8000
+
+app.listen(port,()=> {console.log('server running on http://localhost:port');
 });
 
